@@ -19,7 +19,7 @@ if __name__ == "__main__":
     logger.info("Running test discovery with max 100 foundations...")
 
     success = main(
-        min_assets=10_000_000,  # $10M minimum
+        min_assets=0,  # All foundations regardless of assets
         state=None,  # Search all states
         max_results=100,  # Limit to 100 for testing
         rate_limit=5.0,  # Conservative rate limit for testing

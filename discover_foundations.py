@@ -2,8 +2,8 @@
 """
 Main script to discover foundations using ProPublica Nonprofit Explorer API.
 
-This script searches for private foundations with assets over a specified threshold
-and stores them in a local database.
+This script searches for private foundations and stores them in a local database.
+You can filter by minimum assets, state, or other criteria.
 """
 
 import os
@@ -21,7 +21,7 @@ from loguru import logger
 
 
 def main(
-    min_assets: int = 10_000_000,
+    min_assets: int = 0,
     state: Optional[str] = None,
     max_results: Optional[int] = None,
     rate_limit: float = 10.0,
@@ -31,7 +31,7 @@ def main(
     Discover foundations and store them in the database.
 
     Args:
-        min_assets: Minimum total assets in dollars (default: $10M)
+        min_assets: Minimum total assets in dollars (default: $0, all foundations)
         state: Filter by state code (default: None, searches all states)
         max_results: Maximum number of results (default: None, no limit)
         rate_limit: API requests per second (default: 10)
@@ -138,8 +138,8 @@ if __name__ == "__main__":
     parser.add_argument(
         "--min-assets",
         type=int,
-        default=int(os.getenv("MIN_ASSETS", "10000000")),
-        help="Minimum total assets in dollars (default: $10M)"
+        default=int(os.getenv("MIN_ASSETS", "0")),
+        help="Minimum total assets in dollars (default: $0, all foundations)"
     )
 
     parser.add_argument(

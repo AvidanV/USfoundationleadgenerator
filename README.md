@@ -1,16 +1,16 @@
 # Foundation Lead Generation System
 
-A Python-based system to discover and track U.S. foundations with significant assets using the ProPublica Nonprofit Explorer API.
+A Python-based system to discover and track U.S. foundations using the ProPublica Nonprofit Explorer API.
 
 ## Overview
 
-This system helps identify foundations with assets over $10 million for lead generation purposes. It queries the ProPublica Nonprofit Explorer API, validates and stores foundation data, and provides tools for analysis and export.
+This system helps identify foundations for lead generation purposes. It queries the ProPublica Nonprofit Explorer API, validates and stores foundation data, and provides tools for analysis and export. You can filter by asset size, location, and other criteria.
 
 ## Features
 
 ### Phase 1 (Current)
 - ✅ ProPublica Nonprofit Explorer API integration
-- ✅ Foundation discovery with asset filtering (>$10M)
+- ✅ Foundation discovery with flexible asset filtering (default: all foundations)
 - ✅ SQLite database storage with indexed queries
 - ✅ Data validation using Pydantic models
 - ✅ Comprehensive error handling and logging
@@ -99,7 +99,7 @@ python test_discovery.py
 ```
 
 This will:
-- Discover up to 100 real foundations with assets >$10M
+- Discover up to 100 real foundations (all asset levels)
 - Store them in `data/foundations.db`
 - Export results to `data/foundations_export.csv`
 - Generate logs in `logs/foundation_discovery.log`
@@ -120,7 +120,7 @@ python discover_foundations.py
 python discover_foundations.py --help
 
 Options:
-  --min-assets INT       Minimum total assets in dollars (default: $10M)
+  --min-assets INT       Minimum total assets in dollars (default: $0, all)
   --state STATE          Filter by state code (e.g., NY, CA)
   --max-results INT      Maximum number of results
   --rate-limit FLOAT     API requests per second (default: 10)
@@ -134,9 +134,14 @@ Options:
 python discover_foundations.py --state CA
 ```
 
-**Find foundations with >$50M assets:**
+**Find only large foundations (>$50M assets):**
 ```bash
 python discover_foundations.py --min-assets 50000000
+```
+
+**Find all foundations (no asset filter):**
+```bash
+python discover_foundations.py --min-assets 0
 ```
 
 **Limit to 500 results with verbose logging:**

@@ -171,7 +171,7 @@ class ProPublicaClient:
 
     def discover_foundations(
         self,
-        min_assets: int = 10_000_000,
+        min_assets: int = 0,
         state: Optional[str] = None,
         max_results: Optional[int] = None,
         c_code: int = 3  # 3 = Private Foundation
@@ -180,7 +180,7 @@ class ProPublicaClient:
         Discover foundations meeting asset criteria.
 
         Args:
-            min_assets: Minimum total assets in dollars
+            min_assets: Minimum total assets in dollars (default: 0, all foundations)
             state: Filter by state code
             max_results: Maximum number of results to return
             c_code: IRS classification code (3 = Private Foundation)
